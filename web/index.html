@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e17">
+<title>SMC Order Block Terminal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◆</span><span>SMC <b>OB</b> Terminal</span></div>
+  <div class="selectors">
+    <select id="provider" aria-label="Market"></select>
+    <input id="symbol" list="symbolList" autocomplete="off" spellcheck="false" aria-label="Symbol">
+    <datalist id="symbolList"></datalist>
+    <div id="tfs" class="seg" role="tablist" aria-label="Timeframe"></div>
+  </div>
+  <div class="status"><span id="dot" class="dot"></span><span id="statusText">Connecting…</span></div>
+  <button id="dhanBtn" class="btn ghost hidden">Connect Dhan</button>
+  <button id="panelBtn" class="btn icon" aria-label="Toggle panel">☰</button>
+</header>
+
+<main class="layout">
+  <section class="chart-wrap">
+    <div class="readout">
+      <span id="roSymbol" class="ro-symbol">—</span>
+      <span class="ro-item">O <b id="roO">—</b></span><span class="ro-item">H <b id="roH">—</b></span>
+      <span class="ro-item">L <b id="roL">—</b></span><span class="ro-item">C <b id="roC">—</b></span>
+      <span id="roChg" class="ro-item"></span>
+    </div>
+    <div id="chart"></div>
+    <div class="zoom">
+      <button id="zIn" title="Zoom in">＋</button>
+      <button id="zOut" title="Zoom out">－</button>
+      <button id="zFit" title="Fit all data">⤢</button>
+      <button id="zLive" title="Jump to latest">⏭</button>
+    </div>
+    <div id="banner" class="banner hidden"></div>
+  </section>
+
+  <aside id="panel" class="panel">
+    <section class="card-grid" aria-label="Dashboard">
+      <div class="stat bull"><span>Bullish OB</span><b id="stBull">0</b><small>total detected</small></div>
+      <div class="stat bear"><span>Bearish OB</span><b id="stBear">0</b><small>total detected</small></div>
+      <div class="stat bull"><span>Active Bull</span><b id="stBullA">0</b><small>unmitigated</small></div>
+      <div class="stat bear"><span>Active Bear</span><b id="stBearA">0</b><small>unmitigated</small></div>
+    </section>
+    <section class="block">
+      <div class="row between"><span class="muted">Latest order block</span><span id="latestAge" class="muted"></span></div>
+      <div id="latest" class="latest">None detected yet</div>
+      <div class="row between meta"><span class="muted">Timeframe</span><b id="stTf">—</b></div>
+      <div class="row between meta"><span class="muted">Candles analysed</span><b id="stN">0</b></div>
+    </section>
+
+    <details class="block" open>
+      <summary>Display</summary>
+      <label class="switch"><input type="checkbox" id="optBull"><i></i>Show Bullish OB</label>
+      <label class="switch"><input type="checkbox" id="optBear"><i></i>Show Bearish OB</label>
+      <label class="switch"><input type="checkbox" id="optLabels"><i></i>Show labels</label>
+      <label class="switch"><input type="checkbox" id="optMit"><i></i>Show mitigated OBs</label>
+      <div class="row between"><span>Bullish colour</span><input type="color" id="colBull"></div>
+      <div class="row between"><span>Bearish colour</span><input type="color" id="colBear"></div>
+      <div class="row between"><span>Zone opacity</span><output id="opVal"></output></div>
+      <input type="range" id="optOpacity" min="5" max="80" step="1">
+      <div class="row between"><span>Max OBs per side</span><input type="number" id="optMax" min="1" max="200" class="num"></div>
+    </details>
+
+    <details class="block">
+      <summary>Detection engine <small class="muted">(your TMFEngine inputs)</small></summary>
+      <div class="row between"><span>Max zones kept (engine)</span><input type="number" id="egMax" class="num"></div>
+      <div class="row between"><span>OB threshold %</span><input type="number" id="egThr" class="num" step="0.05"></div>
+      <button id="egApply" class="btn primary wide">Apply &amp; re-scan</button>
+      <p class="hint">These are inputs of your original engine; the detection conditions themselves are untouched. (Pivot left/right bars only affect support/resistance, not order blocks.)</p>
+    </details>
+
+    <section class="block grow">
+      <div class="row between"><span class="muted">Order blocks</span><span id="listCount" class="muted"></span></div>
+      <ul id="obList" class="oblist"></ul>
+    </section>
+    <p id="marketNote" class="hint foot"></p>
+  </aside>
+</main>
+
+<dialog id="dhanDlg">
+  <form method="dialog" id="dhanForm">
+    <h3>Connect DhanHQ</h3>
+    <p class="hint">Needed for live NSE data. Kept in server memory only, never stored. Tokens expire daily.</p>
+    <input id="dhanId" type="password" placeholder="Client ID" autocomplete="off" required>
+    <input id="dhanTok" type="password" placeholder="Access token" autocomplete="off" required>
+    <p id="dhanErr" class="err hidden"></p>
+    <div class="row end"><button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
+      <button id="dhanGo" value="ok" class="btn primary">Connect</button></div>
+  </form>
+</dialog>
+
+<script src="vendor/lightweight-charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
